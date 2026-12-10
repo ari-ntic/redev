@@ -8,6 +8,86 @@
   let pendingUsername='',pendingPassword='';
   const styles=document.createElement('style');
   styles.textContent="\n#reportLogin,#reportAccessPanel,.report-password-dialog{color:#182733;font:15px/1.55 Inter,system-ui,sans-serif}\n#reportLogin[hidden]{display:none!important}\n#reportLogin{background:radial-gradient(ellipse at 50% 0%,#e8f4f3 0%,#f4f7fa 60%)!important}\n#reportLogin>div,.report-password-dialog form{border:1px solid #dbe5e9!important;border-radius:20px!important;box-shadow:0 18px 48px #20394312!important}\n#reportLogin h1,#reportLogin h2,#reportAccessPanel h2,.report-password-dialog h2{letter-spacing:-.025em;color:#132e39}\n #reportLoginTitle,#reportLoginIntro,#reportLogin>div>footer{text-align:center}\n#reportLoginForm{text-align:left}\n#reportLoginLinks{flex-direction:column;align-items:center}\n#reportLogin #reportLoginSubmit{width:100%}\n#reportLogin #reportForgotPasswordButton{border:0;background:transparent;box-shadow:none;padding-inline:0;font-weight:500;text-decoration:underline;text-underline-offset:3px;color:#146c63}\n#reportLoginIntro{color:#415762;font-size:14px;margin:6px 0 20px}\n#reportLoginForm,#reportForgotPanel form,.report-password-dialog form{gap:10px!important}\n#reportLogin label,#reportAccessPanel label,.report-password-dialog label{font-weight:650;font-size:.9rem;color:#2d4654}\n#reportLogin input,#reportAccessPanel input,.report-password-dialog input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #b9cbd2!important;border-radius:10px!important;background:#fff;color:#182733;padding:9px 12px;font:inherit}\n#reportLogin :focus-visible,#reportAccessPanel :focus-visible,.report-password-dialog :focus-visible{outline:2px solid #137b73;outline-offset:2px}\n#reportLogin button,#reportAccessPanel button,.report-password-dialog button{box-sizing:border-box;min-height:44px;border:1px solid #c4d5da;border-radius:10px;padding:8px 14px;background:#fff;color:#173b47;font:650 14px/1.25 Inter,system-ui,sans-serif;cursor:pointer}\n#reportLogin #reportLoginSubmit,#reportLogin #reportResetSubmit,.report-auth-primary,.report-password-dialog button[type=submit]{background:#146c63!important;border-color:#146c63!important;color:#fff!important}\n#reportLogin button:disabled,#reportAccessPanel button:disabled,.report-password-dialog button:disabled{opacity:.6;cursor:wait}\n#reportLogin :is(input,button,section,div,span,form,fieldset,label,p)[hidden],#reportAccessPanel [hidden],.report-password-dialog [hidden]{display:none!important}\n.report-auth-notice{display:flex;align-items:flex-start;gap:10px;text-align:start;margin:10px 0;padding:10px 12px;border-radius:10px;background:#edf4f6;color:#304b58;overflow-wrap:anywhere}\n.report-auth-notice[data-state=error]{background:#fff0ed;color:#882e28}\n.report-auth-notice[data-state=success]{background:#e7f4ec;color:#185b3c}\n.report-auth-notice[data-state=working]::before{content:'';box-sizing:border-box;flex:0 0 16px;width:16px;height:16px;margin-top:4px;border:2px solid #a5c6c3;border-top-color:#146c63;border-radius:50%;animation:reportAuthProgress .85s linear infinite}\n@keyframes reportAuthProgress{to{transform:rotate(360deg)}}\n#reportLoginStatus{height:auto;min-height:0!important;justify-content:flex-start!important;text-align:start}\n#reportLoginStatus .report-auth-notice{flex:1}\n#reportPendingStatus{background:#f0f6f6;border:1px solid #d9e7e8;border-radius:12px;padding:14px;text-align:start;margin-block:12px}\n#reportPendingStatus p{margin:0 0 8px}\n#reportPendingStatus progress{width:100%;height:8px;display:block;accent-color:#146c63}\n#reportPendingStatus .report-auth-controls{margin-top:12px}\n.report-auth-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n#reportAccessPanel{background:#eff4f6!important;padding:clamp(12px,4vw,36px)!important;box-sizing:border-box}\n.report-auth-admin-card{max-width:820px;margin:auto;border:1px solid #dbe5e9;background:#fff;border-radius:20px;padding:clamp(14px,4vw,28px);box-shadow:0 12px 40px #2039430e}\n.report-auth-admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}\n.report-auth-admin-head h2{margin:0}\n.report-auth-user-row{background:#f6f9fa;border:1px solid #e1eaed;border-radius:12px;padding:12px;margin-block:8px;overflow-wrap:anywhere}\n.report-auth-user-row>p{font-weight:650;margin:0 0 8px}\n.report-auth-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,.5fr) auto;align-items:end;gap:8px;margin:8px 0}\n.report-auth-fields label{display:grid;gap:4px}\n.report-password-dialog{overflow:auto;box-sizing:border-box}\n.report-password-dialog form{box-sizing:border-box}\n.report-password-dialog input{display:block;margin-top:4px}\n@media(max-width:480px){.report-auth-fields{grid-template-columns:minmax(0,1fr) minmax(72px,.55fr)}.report-auth-fields button{grid-column:1/-1}}\n@media(prefers-reduced-motion:reduce){.report-auth-notice[data-state=working]::before{animation:none}}\n\n.report-password-dialog::backdrop{background:#16314288}\n";
+  styles.textContent += `
+    #reportAccessPanel [data-users] {
+      display: grid;
+      gap: 12px;
+    }
+    #reportAccessPanel [data-users] > h3 {
+      margin: 12px 0 0;
+      font-size: .95rem;
+    }
+    #reportAccessPanel .report-auth-user-row {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: clamp(12px, 3vw, 16px);
+    }
+    #reportAccessPanel .report-auth-user-row > p {
+      margin: 0;
+    }
+    #reportAccessPanel .report-auth-fields {
+      align-items: end;
+      gap: 10px;
+      margin: 0;
+    }
+    #reportAccessPanel .report-auth-fields > label,
+    .report-password-dialog .report-password-fields > label {
+      display: grid;
+      gap: 5px;
+      align-content: start;
+      min-width: 0;
+      height: auto;
+      margin: 0;
+      line-height: 1.4;
+    }
+    #reportAccessPanel .report-auth-user-row > .report-auth-controls:empty {
+      display: none;
+    }
+    #reportAccessPanel .report-auth-fields > button,
+    .report-password-dialog .report-auth-controls > button {
+      margin: 0;
+    }
+    .report-password-dialog {
+      width: min(calc(100% - 24px), 440px);
+      max-width: none;
+      max-height: calc(100% - 24px);
+      padding: 0;
+      border: 0;
+      border-radius: 20px;
+      background: transparent;
+    }
+    .report-password-dialog form {
+      display: grid;
+      padding: clamp(16px, 5vw, 24px);
+      background: white;
+    }
+    .report-password-dialog h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+      line-height: 1.3;
+    }
+    .report-password-dialog .report-password-fields {
+      display: grid;
+      gap: 12px;
+    }
+    .report-password-dialog .report-password-fields input,
+    .report-password-dialog .report-auth-notice {
+      margin: 0;
+    }
+    .report-password-dialog .report-auth-controls {
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    @media (max-width: 480px) {
+      #reportAccessPanel .report-auth-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(84px, .65fr);
+      }
+      .report-password-dialog .report-auth-controls > button {
+        flex: 1 1 120px;
+      }
+    }
+`;
   document.head.append(styles);
   function accountMenu(user){
     document.getElementById('reportAccountMenu')?.remove();
@@ -104,11 +184,12 @@
         fields.className='report-auth-fields';
         function field(label,value,length){
           const wrapper=document.createElement('label');
-          wrapper.textContent=label;
+          const caption=document.createElement('span');
+          caption.textContent=label;
           const input=document.createElement('input');
           input.value=value||'';
           input.maxLength=length;
-          wrapper.append(input);
+          wrapper.append(caption,input);
           fields.append(wrapper);
           return input;
         }
@@ -526,9 +607,27 @@
     const previousFocus=document.activeElement;
     const panel=document.createElement('dialog');
     panel.className='report-password-dialog';
-    panel.style.cssText='border:0;border-radius:20px;background:transparent;padding:0;width:min(calc(100% - 24px),430px);max-width:none';
     panel.setAttribute('aria-labelledby','reportChangePasswordTitle');
-    panel.innerHTML='<form style="display:grid;padding:22px;background:white;border-radius:20px"><h2 id="reportChangePasswordTitle" style="margin:0">パスワード変更 / Change password</h2><label>現在のパスワード / Current password<input name="current" type="password" autocomplete="current-password" required></label><label>新しいパスワード / New password<input name="next" type="password" autocomplete="new-password" minlength="4" maxlength="6" required></label><label>新しいパスワードの確認 / Confirm new password<input name="confirm" type="password" autocomplete="new-password" minlength="4" maxlength="6" required></label><p role="status" hidden></p><div class="report-auth-controls"><button type="button" data-close>閉じる / Close</button><button type="submit">変更する / Save password</button></div></form>';
+    panel.innerHTML=`
+      <form>
+        <h2 id="reportChangePasswordTitle">パスワード変更 / Change password</h2>
+        <div class="report-password-fields">
+          <label><span>現在のパスワード / Current password</span>
+            <input name="current" type="password" autocomplete="current-password" required>
+          </label>
+          <label><span>新しいパスワード / New password</span>
+            <input name="next" type="password" autocomplete="new-password" minlength="4" maxlength="6" required>
+          </label>
+          <label><span>新しいパスワードの確認 / Confirm new password</span>
+            <input name="confirm" type="password" autocomplete="new-password" minlength="4" maxlength="6" required>
+          </label>
+        </div>
+        <p role="status" hidden></p>
+        <div class="report-auth-controls">
+          <button type="button" data-close>閉じる / Close</button>
+          <button type="submit">変更する / Save password</button>
+        </div>
+      </form>`;
     const form=panel.querySelector('form');
     const close=form.querySelector('[data-close]');
     const submit=form.querySelector('[type=submit]');
